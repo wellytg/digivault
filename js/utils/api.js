@@ -1,14 +1,14 @@
 /**
  * api.js
  * Handles all network requests for DigiVault.
- * Includes CORS proxy handling and mock data fallbacks.
+ * Includes CORS proxy handling. Sample data is used only when USE_MOCK_DATA is on.
  */
 
 const API = {
     /**
-     * Hardcoded mock data to ensure the demo works even if local fetch is blocked.
+     * Sample breaches for demos. Shown only when CONFIG.USE_MOCK_DATA is true, never as a visitor's own result.
      */
-    MOCK_FALLBACK: {
+    SAMPLE_DATA: {
         "breaches": [
             {
                 "Name": "LinkedIn",
@@ -30,11 +30,11 @@ const API = {
     /**
      * Fetches breach data from HaveIBeenPwned via CORS proxy.
      * @param {string} email 
-     * @returns {Promise<Array>}
+     * @returns {Promise<Array|null>} The breaches found, or null if the check could not be done.
      */
     async fetchBreaches(email) {
         if (CONFIG.USE_MOCK_DATA) {
-            return this.MOCK_FALLBACK.breaches;
+            return this.SAMPLE_DATA.breaches;
         }
 
         const url = `${CONFIG.CORS_PROXY}${CONFIG.HIBP_BASE}/breachedaccount/${encodeURIComponent(email)}`;
@@ -47,8 +47,8 @@ const API = {
             
             return await response.json();
         } catch (error) {
-            console.warn("API: Breach check failed, falling back to mock data.", error);
-            return this.MOCK_FALLBACK.breaches;
+            console.warn("API: Breach check unavailable.", error);
+            return null;
         }
     },
 

@@ -1,6 +1,6 @@
 // config.js
 // VaultTech Configuration
-// AGENT: Replace ANTHROPIC_API_KEY with real key before demo
+// Never commit a real API key: everything in this file is public
 // JUDGE: This file is intentionally public for hackathon demo purposes
 
 const CONFIG = {
@@ -9,7 +9,7 @@ const CONFIG = {
   GEMINI_API_KEY: 'YOUR_GEMINI_API_KEY_HERE',
 
   // === FEATURE FLAGS ===
-  USE_MOCK_DATA: false,        // Set true to force mock data (demo safety net)
+  USE_MOCK_DATA: false,        // Set true to show sample breaches, labelled as demo data
   ENABLE_AI_REPORT: true,      // Set false to skip AI API call
 
   // === API ENDPOINTS ===
