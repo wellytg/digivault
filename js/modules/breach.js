@@ -25,7 +25,7 @@ function renderBreachReport(breaches) {
             <h2 class="section-title">Exposure Report</h2>
             <div class="breach-unavailable-card">
                 <h3>Breach check unavailable</h3>
-                <p>We couldn't check your email, so we don't know if it appears in a breach. Breaches are not part of your DigiScore.</p>
+                <p>Your email was not checked, so we don't know if it appears in a breach. Breaches are not part of your DigiScore.</p>
                 <p><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Check your email at Have I Been Pwned</a></p>
             </div>
         `;

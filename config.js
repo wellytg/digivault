@@ -10,6 +10,7 @@ const CONFIG = {
 
   // === FEATURE FLAGS ===
   USE_MOCK_DATA: false,        // Set true to show sample breaches, labelled as demo data
+  ENABLE_BREACH_CHECK: false,  // Off: the lookup needs an API key and would send the email through CORS_PROXY
   ENABLE_AI_REPORT: true,      // Set false to skip AI API call
 
   // === API ENDPOINTS ===

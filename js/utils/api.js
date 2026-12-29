@@ -36,6 +36,7 @@ const API = {
         if (CONFIG.USE_MOCK_DATA) {
             return this.SAMPLE_DATA.breaches;
         }
+        if (!CONFIG.ENABLE_BREACH_CHECK) return null;  // nothing is sent
 
         const url = `${CONFIG.CORS_PROXY}${CONFIG.HIBP_BASE}/breachedaccount/${encodeURIComponent(email)}`;
         

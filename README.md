@@ -13,14 +13,14 @@ By 2030, every person will have a digital twin living online — across social p
 
 **DigiVault** gives you a mirror and a shield.
 
-Enter your name and email → DigiVault shows you exactly what the world sees when they search you, checks if your data has been exposed in known breaches, and gives you a **DigiScore** — a single threat-level rating showing how exposed you are.
+Enter your name and email → DigiVault shows you exactly what the world sees when they search you, links you to a breach check, and gives you a **DigiScore** — a single threat-level rating showing how exposed you are.
 
 ---
 
 ## Features
 
 - **Public Face Scan** — One-click links to your presence across LinkedIn, Twitter, Facebook, Instagram, Google, and data broker sites.
-- **Exposure Report** — Checks your email with Have I Been Pwned. That service needs an API key, which this static demo does not have, so the page says "Breach check unavailable" and leaves breaches out of the score.
+- **Exposure Report** — Links to Have I Been Pwned, where you can check your email yourself. The built-in lookup is off because it needs an API key that this static demo does not have, so breaches are not part of the score.
 - **DigiScore** — Colour-coded threat level: LOW / MEDIUM / HIGH / CRITICAL.
 - **AI Recommendations** — Personalised action plan from Google Gemini. Off until a Gemini API key is set.
 
@@ -32,7 +32,7 @@ Enter your name and email → DigiVault shows you exactly what the world sees wh
 |-------|------|
 | Frontend | Vanilla JS, HTML5, CSS3 |
 | AI | Google Gemini API |
-| Breach Data | Have I Been Pwned API v3, through corsproxy.io |
+| Breach Data | Link to Have I Been Pwned (built-in API lookup is off) |
 | Deploy | GitHub Pages (static, no backend) |
 
 ---
@@ -41,9 +41,10 @@ Enter your name and email → DigiVault shows you exactly what the world sees wh
 
 DigiVault has no servers, no database and no accounts, and it does not store what you enter. Your details leave your browser in these cases:
 
-- **Breach check:** your email address is sent to Have I Been Pwned through corsproxy.io, an outside service.
 - **AI recommendations:** if a Gemini API key is set, your name, email address, score and breach results are sent to Google Gemini.
 - **Search links:** when you open one, that site receives the name or handle in the link.
+
+The breach lookup is off, so your email address is not sent anywhere for it. Turning on `ENABLE_BREACH_CHECK` would send it to Have I Been Pwned through corsproxy.io, an outside service.
 
 ---
 
