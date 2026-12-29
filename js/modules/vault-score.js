@@ -6,14 +6,15 @@
 /**
  * Calculates the DigiScore (0-100) based on weighted exposure signals.
  * @param {Object} reconResults 
- * @param {Array} breachResults 
+ * @param {Array|null} breachResults null if the breach check could not be done; it then costs no points
  * @returns {number}
  */
 function calculateDigiScore(reconResults, breachResults) {
     let score = 100;
+    const breachCount = breachResults ? breachResults.length : 0;
 
     // 1. Breach penalty (40% weight = max 40 points)
-    const breachPenalty = Math.min(breachResults.length * 8, 40);
+    const breachPenalty = Math.min(breachCount * 8, 40);
     score -= breachPenalty;
 
     // 2. Profile visibility penalty (30% weight = max 30 points)
@@ -40,7 +41,7 @@ function calculateDigiScore(reconResults, breachResults) {
     score -= brokerPenalty;
 
     // 4. Email exposure (10% = 10 points)
-    const emailExposurePenalty = breachResults.length > 0 ? 10 : 0;
+    const emailExposurePenalty = breachCount > 0 ? 10 : 0;
     score -= emailExposurePenalty;
 
     return Math.max(score, 0);
@@ -67,8 +68,9 @@ function renderDigiScore(score) {
                 <div class="threat-badge ${threat.class}">${threat.label}</div>
             </div>
             <p class="score-description">
-                Your <strong>DigiScore</strong> is calculated based on ${score === 100 ? 'zero' : 'detected'} 
-                data breaches, profile visibility, and data broker records.
+                Your <strong>DigiScore</strong> is calculated from ${window.currentBreachResults === null
+                    ? 'profile visibility and data broker records. The breach check was unavailable, so breaches are not included.'
+                    : 'data breaches, profile visibility, and data broker records.'}
             </p>
         </div>
     `;

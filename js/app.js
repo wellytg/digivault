@@ -41,9 +41,10 @@ async function handleScan(e) {
         await delay(800); // Aesthetic delay for "realism"
 
         // Step 2: Breach check (HIBP API)
-        updateScanStatus('Checking global breach databases...');
+        const checksBreaches = CONFIG.ENABLE_BREACH_CHECK || CONFIG.USE_MOCK_DATA;
+        if (checksBreaches) updateScanStatus('Checking global breach databases...');
         const breachResults = await runBreachCheck(email);
-        await delay(800);
+        if (checksBreaches) await delay(800);
 
         // Step 3: DigiScore Calculation
         updateScanStatus('Calculating your DigiScore threat level...');

@@ -6,7 +6,7 @@
 /**
  * Executes the breach check phase.
  * @param {string} email 
- * @returns {Promise<Array>}
+ * @returns {Promise<Array|null>} null if the check could not be done
  */
 async function runBreachCheck(email) {
     return await API.fetchBreaches(email);
@@ -14,11 +14,23 @@ async function runBreachCheck(email) {
 
 /**
  * Renders breach results into the DOM.
- * @param {Array} breaches 
+ * @param {Array|null} breaches null if the check could not be done
  */
 function renderBreachReport(breaches) {
     const container = document.getElementById('breach-report');
     if (!container) return;
+
+    if (breaches === null) {
+        container.innerHTML = `
+            <h2 class="section-title">Exposure Report</h2>
+            <div class="breach-unavailable-card">
+                <h3>Breach check unavailable</h3>
+                <p>Your email was not checked, so we don't know if it appears in a breach. Breaches are not part of your DigiScore.</p>
+                <p><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">Check your email at Have I Been Pwned</a></p>
+            </div>
+        `;
+        return;
+    }
 
     if (breaches.length === 0) {
         container.innerHTML = `
@@ -33,7 +45,9 @@ function renderBreachReport(breaches) {
 
     container.innerHTML = `
         <h2 class="section-title">Exposure Report</h2>
-        <p class="section-subtitle">Your email was found in <strong>${breaches.length}</strong> known data breaches.</p>
+        <p class="section-subtitle">${CONFIG.USE_MOCK_DATA
+            ? 'Demo mode: these are sample breaches, not your results.'
+            : `Your email was found in <strong>${breaches.length}</strong> known data breaches.`}</p>
         <div class="breach-cards-container">
             ${breaches.map(b => renderBreachCard(b)).join('')}
         </div>

@@ -316,6 +316,19 @@ button:active {
     width: 100%;
 }
 
+.breach-unavailable-card {
+    text-align: center;
+    padding: 3rem;
+    background: var(--surface);
+    border: 1px dashed var(--warning);
+    border-radius: var(--radius);
+    width: 100%;
+}
+
+.breach-unavailable-card a {
+    color: var(--accent);
+}
+
 /* --- AI Report --- */
 
 .ai-report-box {
